@@ -16,3 +16,6 @@ node_modules/
 .env.keys
 .env.local
 .env.*.local
+
+# Claude Code local state
+.claude/scheduled_tasks.lock
