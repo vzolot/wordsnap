@@ -5,8 +5,8 @@
 
 **Stack:** FastAPI (Python 3.12) + React 19 (Vite) · Supabase Postgres · Railway + Vercel
 **Status:** Production. ~10-day streak users, real payments, Sentry-quiet.
-**Last major release:** 2026-05-08 (welcome onboarding + 6 langs + perceived-perf round)
-**Bot:** [@WordSnapBot](https://t.me/WordSnapBot) · **Direct mini-app:** https://t.me/WordSnapBot/app · **Web:** https://miniapp-omega-three.vercel.app
+**Last major release:** 2026-07-20 (white-label teacher cabinet in prod, 6 langs). Doc header checked 2026-11-30.
+**Bot:** [@WordSnapBot](https://t.me/WordSnapBot) · **Direct mini-app:** https://t.me/WordSnapBot/app · **Site:** https://wordsnap.app · **Mini-app web:** https://miniapp-omega-three.vercel.app
 
 ---
 
@@ -600,7 +600,7 @@ The `ANTHROPIC_API_KEY` powers the threads/personal bots' generation; the **Clau
 
 **Total cash out to date (~1 month in): ≈ $266** (one-time + Meta + TikTok). **Recurring monthly burn now ≈ $145/mo** ($100 Claude Max + ~$10 Railway/Vercel + $35 Supabase Pro). Stripping the $100 Claude Max dev sub, WordSnap runtime infra is now **~$45/mo + API cents**.
 
-**Revenue (2026-05-23): $4.47/mo** — 3 paying customers × $1.49 monthly Pro (`danishurka`, `luchnykov`, `Альона`). The founder's 2 personal test payments (`payment_history` id 1 & 5, $2.98 total) were excluded from bot revenue stats on 2026-05-23 — status flipped to `excluded_test` (reversible; rows kept for audit; previously inflated gross to $7.45).
+**Revenue (2026-05-23): $4.47/mo** — 3 paying customers × $1.49 monthly Pro. The founder's 2 personal test payments (`payment_history` id 1 & 5, $2.98 total) were excluded from bot revenue stats on 2026-05-23 — status flipped to `excluded_test` (reversible; rows kept for audit; previously inflated gross to $7.45).
 
 **Reality check:** **~$145/mo fixed burn** (since 2026-06-08 Supabase Pro upgrade) vs $4.47 MRR — deeply pre-profitability. Dominated by the $100 Claude Max dev sub; stripping that, actual WordSnap runtime infra is **~$45/mo + API cents** ($35 Supabase Pro + ~$10 Railway/Vercel). The real lever now is acquisition — but paid is now confirmed dead across 5 tests on 2 platforms & 3 destination types (Meta+TikTok, t.me deeplink + /demo gated + /land frictionless, all 0 signups — §5), so the lever is **influencer/affiliate (Rue, Sheku — warm audiences) + organic (threads-bot)** plus the just-shipped tApps Center distribution surface (Phase 1, §5), not more paid spend and not cost-cutting.
 
@@ -754,10 +754,10 @@ Cluster of small bugs the user caught in the same review session, none individua
 
 ## 7. White-Label — multi-tenant platform for language teachers
 
-**Status (2026-07-06):** M1–M17 implemented (M18 = operator-run). 17 stacked PRs
-`#1–#17` on `github.com/vzolot/wordsnap` (branch chain
-`whitelabel/m1-schema ← … ← whitelabel/final-tests`). **Not yet merged or
-deployed.** 134 tests pass, 101 idempotent migrations. Blow-by-blow log per
+**Status (2026-11-30):** M1-M17 are in `main` and live in prod (first demo
+tenants shipped 2026-07-20, see the changelog in §2). The stacked PRs #2-#18
+from 2026-07-06 are superseded: every head commit is already in `main`.
+Original status (2026-07-06): implemented, not yet merged or deployed. 134 tests pass, 101 idempotent migrations. Blow-by-blow log per
 milestone lives in **`docs/whitelabel.md`**; onboarding runbooks in
 `docs/operator_new_tenant_ua.md` + `docs/teacher_welcome_ua.md`.
 
