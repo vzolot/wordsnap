@@ -19,3 +19,6 @@ node_modules/
 
 # Claude Code local state
 .claude/scheduled_tasks.lock
+
+# Internal notes live in the private repo vzolot/wordsnap-internal (symlinked here)
+PROJECT.md
