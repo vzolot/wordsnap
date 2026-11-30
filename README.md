@@ -15,7 +15,7 @@ WordSnap explains the word, finds a picture for it and brings it back for review
 1. **AI word card.** Each new word goes through `gpt-4o-mini`. It returns a translation, part of speech, difficulty, three example sentences with usage notes and a memory tip. Results are cached, so repeated words cost nothing.
 2. **Picture.** A matching photo comes from Unsplash.
 3. **Spaced repetition.** Reviews are scheduled with SM-2. The interval grows when you remember a word and shrinks when you forget it. A word counts as mastered once its interval reaches 21 days.
-4. **Reminders.** Once a day, at the time you choose, the bot sends one word that is due for review.
+4. **Reminders.** During the day, in the user's time zone, the bot sends a word that is due for review. It sends at most about three pushes a day, at least five hours apart, and only when words are due.
 
 Words can also come from:
 
@@ -62,12 +62,15 @@ scripts/   maintenance scripts
 
 ## Running locally
 
+Tests need no keys:
+
 ```bash
-cp .env.example .env        # fill in your own keys
 cd backend
 pip install -r requirements.txt
-pytest                      # tests
+pytest
 ```
+
+The variables the app needs are listed in `.env.example`. The tracked `.env` is encrypted with [dotenvx](https://dotenvx.com), so keep your own keys in environment variables or an untracked file and never commit them in plain text.
 
 ```bash
 cd miniapp
@@ -75,4 +78,4 @@ npm install
 npm run dev
 ```
 
-The Mini App only gets user data when it runs inside Telegram. The API checks Telegram `initData` on every `/api/*` request.
+The Mini App only gets user data when it runs inside Telegram. The API checks the signed Telegram `initData` on `/api/*` requests. The exceptions are the payment callback, which is verified by its own signature, and the landing page's lead form.
