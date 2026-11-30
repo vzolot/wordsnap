@@ -1,6 +1,6 @@
 # Бекап бази WordSnap
 
-Головна база живе в Supabase (проєкт `zewsrfqcephiyfevnzxg`, PostgreSQL 17).
+Головна база живе в Supabase (PostgreSQL 17; ref проєкту є в приватних нотатках).
 На тарифі Free Supabase бекапів не робить, тому їх робить GitHub Actions:
 workflow `.github/workflows/db-backup.yml` щодня о 03:17 UTC знімає `pg_dump`
 схеми `public` і кладе його артефактом на 90 днів.
