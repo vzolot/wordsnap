@@ -754,8 +754,9 @@ Cluster of small bugs the user caught in the same review session, none individua
 
 ## 7. White-Label — multi-tenant platform for language teachers
 
-**Status (2026-11-30):** M1-M17 are in `main` and live in prod (first demo
-tenants shipped 2026-07-20, see the changelog in §2). The stacked PRs #2-#18
+**Status (2026-11-30):** M1-M17 are in `main` and live in prod: production
+deploy and the first tenant on 2026-07-12, the school tenant on 2026-07-14
+(`docs/whitelabel.md`), demo polish on 2026-07-20 (changelog in §2). The stacked PRs #2-#18
 from 2026-07-06 are superseded: every head commit is already in `main`.
 Original status (2026-07-06): implemented, not yet merged or deployed. 134 tests pass, 101 idempotent migrations. Blow-by-blow log per
 milestone lives in **`docs/whitelabel.md`**; onboarding runbooks in
@@ -887,9 +888,9 @@ fixes cross-loop DB tests — call after importing services), `test_isolation`,
 `test_churn`, `test_branded_welcome`, `test_rate_limit`.
 
 ### 7.7 Deploy & onboarding
-Merge the 17 PRs in order 1→17 (GitHub auto-retargets each base to `main` as the
-parent merges). **`pg_dump` before the first merge hits `main`** (Railway
-auto-deploys; M1 carries the migrations). To add a teacher: BotFather bot →
+Already merged and deployed (2026-07-12). The original plan was to merge the
+17 stacked PRs in order, with a `pg_dump` first; that is history now. To add a
+teacher: BotFather bot →
 `python -m scripts.add_tenant …` → Railway **Redeploy** → `UPDATE users SET
 role='teacher'` → smoke test. Full checklist: `docs/operator_new_tenant_ua.md`.
 
